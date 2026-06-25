@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aremu Oluwatamilore — Software Engineer specialising in full-stack web and blockchain development. Based in Lagos, Nigeria." />
+  <title>Aremu Oluwatamilore — Software Engineer</title>
+
+  <!-- Google Fonts: JetBrains Mono + Inter (display=swap for performance) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Particles canvas — drawn by initParticles() in scripts.js.
+       Hidden entirely when prefers-reduced-motion is set. -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Skip navigation — first focusable element so keyboard users can jump
+       straight to content without tabbing through the entire navbar. -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ═══════════════════════════════════════════
+       NAVIGATION
+       Fixed top bar. Transparent until 20px scroll,
+       then solid --bg-primary. Hamburger on mobile.
+  ═══════════════════════════════════════════ -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="navbar__inner">
+
+      <!-- Logo / brand mark -->
+      <a href="#hero" class="navbar__logo glitch" aria-label="TammyBuilds — back to top">
+        TammyBuilds
+      </a>
+
+      <!-- Desktop nav links -->
+      <ul class="navbar__links" role="list">
+        <li><a href="#about"      class="navbar__link">About</a></li>
+        <li><a href="#skills"     class="navbar__link">Skills</a></li>
+        <li><a href="#experience" class="navbar__link">Experience</a></li>
+        <li><a href="#projects"   class="navbar__link">Projects</a></li>
+        <li><a href="#contact"    class="navbar__link">Contact</a></li>
+      </ul>
+
+      <!-- Hamburger button (mobile only) -->
+      <button
+        class="navbar__hamburger"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <!-- Hamburger icon — shown when menu is closed -->
+        <svg
+          class="icon-hamburger"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line x1="3" y1="6"  x2="21" y2="6"  />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        <!-- Close icon — shown when menu is open -->
+        <svg
+          class="icon-close"
+          xmlns="http://www.w3.org/2000/svg"
+          width="24" height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <line x1="18" y1="6"  x2="6"  y2="18" />
+          <line x1="6"  y1="6"  x2="18" y2="18" />
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- Mobile slide-down menu -->
+    <div class="navbar__mobile" id="mobile-menu" aria-hidden="true">
+      <ul role="list">
+        <li><a href="#about"      class="navbar__mobile-link">About</a></li>
+        <li><a href="#skills"     class="navbar__mobile-link">Skills</a></li>
+        <li><a href="#experience" class="navbar__mobile-link">Experience</a></li>
+        <li><a href="#projects"   class="navbar__mobile-link">Projects</a></li>
+        <li><a href="#contact"    class="navbar__mobile-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 1 — HERO
+         Full viewport height, left-aligned.
+         Dot-grid background via CSS radial-gradient.
+    ═══════════════════════════════════════════ -->
+    <section id="hero" class="hero" aria-label="Hero introduction">
+      <div class="hero__content">
+
+        <!-- Prompt-style greeting -->
+        <p class="hero__greeting" aria-hidden="true">&gt; Hello, world. I'm</p>
+
+        <!-- Primary heading — h1, only one per page -->
+        <h1 class="hero__name">Aremu Oluwatamilore</h1>
+
+        <!-- Subheading — typing animation target.
+             Full text lives here so it's visible without JS.
+             scripts.js clears it and retypes it once on load. -->
+        <p class="hero__subheading">
+          <span
+            id="typing-target"
+            class="hero__typing"
+            aria-label="Software Engineer — Full-Stack Web and Blockchain Development"
+          >Software Engineer &middot; Full-Stack Web &amp; Blockchain Development</span>
+        </p>
+
+        <!-- One-liner value prop -->
+        <p class="hero__description">
+          I build secure, well-tested systems &mdash; and think about
+          how they break, not just how they ship.
+        </p>
+
+        <!-- CTAs -->
+        <div class="hero__ctas">
+
+          <a href="#projects" class="btn btn--primary">
+            View My Work
+          </a>
+
+          <a
+            href="assets/cv.pdf"
+            class="btn btn--outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Download CV — opens PDF in new tab"
+          >
+            <!-- Download icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Download CV
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Scroll chevron — JS fades this out once user scrolls past hero -->
+      <div class="hero__scroll-indicator" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 2 — ABOUT
+         40/60 two-column desktop, stacked mobile.
+    ═══════════════════════════════════════════ -->
+    <section id="about" class="about" aria-label="About me">
+      <div class="section-inner">
+
+        <p class="section-label" aria-hidden="true">/ about</p>
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about__grid">
+
+          <!-- Left column: photo placeholder -->
+          <div class="about__photo-col">
+            <img
+              src="assets/images/headshot.jpeg"
+              alt="Aremu Oluwatamilore"
+              class="about-photo"
+              width="260"
+              height="260"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- Right column: bio + stat chips -->
+          <div class="about__text-col">
+
+            <p>
+              Final-year Computer Science student at Bowen University,
+              Iwo &mdash; and a software engineer with two real internships,
+              production smart contracts deployed to live testnets, and
+              a year of shipping features for a real student platform
+              used by my university's CS chapter.
+            </p>
+
+            <p>
+              My edge is the security mindset. I build full-stack
+              across JavaScript, React, and Solidity &mdash; then I ask:
+              how would I break this? That habit comes from competitive
+              smart-contract auditing on CodeHawks, hands-on exploit
+              practice on Ethernaut and Damn Vulnerable DeFi, and
+              reading real audit reports until attack patterns become
+              second nature.
+            </p>
+
+            <p>
+              When I'm not writing code, I'm writing about it on X &mdash;
+              breaking down Solidity internals, EVM mechanics, and
+              security concepts in plain language for junior developers
+              and auditors who are where I was six months ago.
+            </p>
+
+            <!-- Stat chips -->
+            <ul class="about__stats" role="list" aria-label="Key stats">
+              <li class="stat-chip">2 internships</li>
+              <li class="stat-chip">3 contracts on Sepolia</li>
+              <li class="stat-chip">CodeHawks auditor</li>
+              <li class="stat-chip">Daily on X</li>
+            </ul>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 3 — SKILLS
+         2×2 tile grid. No progress bars, no logo walls.
+    ═══════════════════════════════════════════ -->
+    <section id="skills" class="skills" aria-label="Technical skills">
+      <div class="section-inner">
+
+        <p class="section-label" aria-hidden="true">/ skills</p>
+        <h2 class="section-title">Skills</h2>
+
+        <div class="skills__grid">
+
+          <article class="skill-tile" aria-label="Languages">
+            <h3 class="skill-tile__label">Languages</h3>
+            <p class="skill-tile__body">
+              JavaScript &middot; Solidity &middot; HTML &middot; CSS
+            </p>
+          </article>
+
+          <article class="skill-tile" aria-label="Frontend">
+            <h3 class="skill-tile__label">Frontend</h3>
+            <p class="skill-tile__body">
+              React &middot; Tailwind CSS &middot; Responsive UI
+              <br />
+              Authentication &amp; Dashboards
+            </p>
+          </article>
+
+          <article class="skill-tile" aria-label="Security and Testing">
+            <h3 class="skill-tile__label">Security &amp; Testing</h3>
+            <p class="skill-tile__body">
+              Smart-contract auditing
+              <br />
+              Exploit analysis &amp; writeups
+              <br />
+              Ethernaut &middot; Damn Vulnerable DeFi &middot; CodeHawks
+              <br />
+              Unit &amp; invariant testing
+            </p>
+          </article>
+
+          <article class="skill-tile" aria-label="Blockchain and Smart Contracts">
+            <h3 class="skill-tile__label">Blockchain &amp; Smart Contracts</h3>
+            <p class="skill-tile__body">
+              Foundry (Forge, Cast, Anvil) &middot; Hardhat
+              <br />
+              OpenZeppelin &middot; Chainlink (VRF, Automation, Price Feeds)
+              <br />
+              ERC-20 / ERC-721 &middot; IPFS &middot; EVM
+            </p>
+          </article>
+
+        </div>
+
+        <!-- AI-Assisted Development chip (outlined style) -->
+        <div class="skills__ai-chip-row">
+          <span class="ai-chip">
+            🤖 AI-Assisted Development &mdash; prompt engineering &amp;
+            LLM workflows (Claude, ChatGPT) for prototyping,
+            debugging, code review, and documentation
+          </span>
+        </div>
+
+        <!-- Tools row -->
+        <p class="skills__tools">
+          <span class="tools-label" aria-hidden="true">tools /&gt;</span>
+          <span>Git &middot; GitHub &middot; MetaMask &middot; Infura &middot; Ethereum (Sepolia)</span>
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 4 — EXPERIENCE
+         Vertical timeline, reverse chronological.
+         Left line with filled-circle dots.
+    ═══════════════════════════════════════════ -->
+    <section id="experience" class="experience" aria-label="Work experience">
+      <div class="section-inner">
+
+        <p class="section-label" aria-hidden="true">/ experience</p>
+        <h2 class="section-title">Experience</h2>
+
+        <ol class="timeline" aria-label="Work history in reverse chronological order">
+
+          <!-- Entry 1: New Horizons Nigeria Limited -->
+          <li class="timeline__entry" aria-label="Frontend Development Intern at New Horizons Nigeria Limited">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__body">
+              <div class="timeline__header">
+                <h3 class="timeline__company">New Horizons Nigeria Limited</h3>
+                <time class="timeline__dates" datetime="2025-07">
+                  July 2025 – September 2025
+                </time>
+              </div>
+              <p class="timeline__role">
+                Frontend Development Intern
+                &middot; Lekki, Lagos
+                &middot; 3 months
+              </p>
+              <ul class="timeline__bullets">
+                <li>
+                  Built and styled responsive web pages with HTML, CSS,
+                  and JavaScript as part of the front-end team.
+                </li>
+                <!-- FILL: add one quantified metric when available
+                     e.g. "reduced page load time by X%", "built N pages", "shipped X feature" -->
+              </ul>
+            </article>
+          </li>
+
+          <!-- Entry 2: Krystal Digital Solutions Limited -->
+          <li class="timeline__entry" aria-label="Frontend Development Intern at Krystal Digital Solutions Limited">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__body">
+              <div class="timeline__header">
+                <h3 class="timeline__company">Krystal Digital Solutions Limited</h3>
+                <time class="timeline__dates" datetime="2025-07">
+                  July 2025 – September 2025
+                </time>
+              </div>
+              <p class="timeline__role">
+                Frontend Development Intern
+                &middot; Dolphin Estate, Ikoyi, Lagos
+                &middot; 3 months
+              </p>
+              <ul class="timeline__bullets">
+                <li>
+                  Developed and refined UI components and layouts with
+                  HTML, CSS, and JavaScript alongside the product team.
+                </li>
+                <!-- FILL: add one quantified metric when available -->
+              </ul>
+            </article>
+          </li>
+
+          <!-- Entry 3: NACOS — Bowen University Chapter -->
+          <li class="timeline__entry" aria-label="Frontend Developer at NACOS Bowen University Chapter">
+            <div class="timeline__dot" aria-hidden="true"></div>
+            <article class="timeline__body">
+              <div class="timeline__header">
+                <h3 class="timeline__company">NACOS &mdash; Bowen University Chapter</h3>
+                <time class="timeline__dates" datetime="2025-07">
+                  July 2025 – June 2026
+                </time>
+              </div>
+              <p class="timeline__role">
+                Frontend Developer (Web Team)
+                &middot; 1 year
+              </p>
+              <ul class="timeline__bullets">
+                <li>
+                  Built and shipped 8+ features for the chapter's student
+                  web platform &mdash; auth, dashboards, announcements, timetable,
+                  notifications, and an admin content-management system.
+                </li>
+                <li>
+                  Implemented secure student login and role-based admin
+                  controls governing all site content.
+                </li>
+              </ul>
+            </article>
+          </li>
+
+        </ol>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 5 — PROJECTS & SECURITY
+         Part A (security mindset block) comes FIRST,
+         then Part B (project cards grid).
+    ═══════════════════════════════════════════ -->
+    <section id="projects" class="projects-security" aria-label="Projects and security work">
+      <div class="section-inner">
+
+
+        <!-- ── Part A: Security Mindset ─────────────────── -->
+        <div class="security-mindset">
+
+          <p class="section-label" aria-hidden="true">/ security</p>
+          <h2 class="section-title">I Don't Just Build. I Break.</h2>
+
+          <p class="security-mindset__body">
+            Most developers learn to write code that works. I
+            learned to write code that works &mdash; then learned how
+            to break it. Competitive auditing, hands-on exploit
+            labs, and reading real audit reports have given me a
+            habit most junior engineers don't have: I automatically
+            think about edge cases, access control, reentrancy, and
+            what an attacker sees when they read my code.
+          </p>
+
+          <div class="proof-tiles">
+
+            <!-- Tile 1: Exploit Practice (left border --accent-green) -->
+            <article class="proof-tile proof-tile--green" aria-label="Exploit practice on Ethernaut and Damn Vulnerable DeFi">
+              <h3 class="proof-tile__label">Ethernaut &middot; Damn Vulnerable DeFi</h3>
+              <p class="proof-tile__text">
+                Solving and documenting real exploit scenarios &mdash;
+                reentrancy, integer overflow, access control bypass,
+                and more.
+              </p>
+              <!-- FILL: replace href="#" with writeups link when available
+                   e.g. a GitHub repo of writeups or a blog/notion page -->
+              <a href="#" class="proof-tile__link" aria-label="View exploit writeups — link coming soon">
+                View Writeups
+                <!-- External link icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </article>
+
+            <!-- Tile 2: Audit Contests (left border --accent-blue) -->
+            <article class="proof-tile proof-tile--blue" aria-label="CodeHawks audit contest profile">
+              <h3 class="proof-tile__label">CodeHawks &mdash; Cyfrin First Flights</h3>
+              <p class="proof-tile__text">
+                Competing in live audit contests against other
+                security researchers on real protocol codebases.
+              </p>
+              <a href="https://codehawks.cyfrin.io/profile/justtammy" class="proof-tile__link" target="_blank" rel="noopener noreferrer" aria-label="View CodeHawks profile (opens in new tab)">
+                CodeHawks Profile
+                <!-- External link icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </article>
+
+            <!-- Tile 3: Public Writeups (left border --accent-red) -->
+            <article class="proof-tile proof-tile--red" aria-label="Public security writeups on X by @TammyBuilds">
+              <h3 class="proof-tile__label">@TammyBuilds on X</h3>
+              <p class="proof-tile__text">
+                Breaking down vulnerabilities, attack vectors,
+                and fixes in plain language for the community. Daily.
+              </p>
+              <a
+                href="https://x.com/TammyBuilds"
+                class="proof-tile__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow @TammyBuilds on X — opens in new tab"
+              >
+                Follow on X
+                <!-- External link icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </a>
+            </article>
+
+          </div>
+        </div>
+
+
+        <!-- ── Part B: Project Cards ──────────────────────── -->
+        <div class="projects-grid-section">
+
+          <p class="section-label" aria-hidden="true">/ projects</p>
+
+          <div class="projects__grid">
+
+            <!-- ── Card 1: Blockchain E-Voting System ── -->
+            <article class="project-card" aria-label="Project: Blockchain E-Voting System">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Blockchain E-Voting System</h3>
+                <span class="project-card__badge">Security-first design</span>
+              </div>
+              <p class="project-card__desc">
+                Tamper-resistant on-chain voter verification &mdash;
+                the contract, not an admin, verifies eligibility using
+                keccak256 hashing of student matriculation numbers.
+              </p>
+              <ul class="project-card__tags" role="list" aria-label="Tech stack">
+                <li class="tag">Solidity</li>
+                <li class="tag">Foundry</li>
+                <li class="tag">IPFS</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/justtammy2/uni-voting-system" class="project-link project-link--code" target="_blank" rel="noopener noreferrer" aria-label="View code — Blockchain E-Voting System on GitHub (opens in new tab)">
+                  <!-- Code brackets icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  Code
+                </a>
+                <a href="https://uni-voting-system.vercel.app" class="project-link project-link--live" target="_blank" rel="noopener noreferrer" aria-label="View live demo — Blockchain E-Voting System (opens in new tab)">
+                  <!-- External link icon -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  Live
+                </a>
+              </div>
+            </article>
+
+            <!-- ── Card 2: Provably-Fair Lottery ── -->
+            <article class="project-card" aria-label="Project: Provably-Fair Lottery with Chainlink VRF">
+              <div class="project-card__top">
+                <h3 class="project-card__title">Provably-Fair Lottery (Chainlink VRF)</h3>
+              </div>
+              <p class="project-card__desc">
+                Automated lottery with verifiable on-chain
+                randomness via Chainlink VRF and trustless upkeep via
+                Chainlink Automation.
+              </p>
+              <ul class="project-card__tags" role="list" aria-label="Tech stack">
+                <li class="tag">Solidity</li>
+                <li class="tag">Foundry</li>
+                <li class="tag">Chainlink</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/justtammy2/foundry-smart-contract-lottery" class="project-link project-link--code" target="_blank" rel="noopener noreferrer" aria-label="View code — Provably-Fair Lottery on GitHub (opens in new tab)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  Code
+                </a>
+              </div>
+            </article>
+
+            <!-- ── Card 3: AI-Assisted Build — PLACEHOLDER ── -->
+            <!--
+              FILL: once Web3 Thread Planner / Content Calendar (or whichever
+              AI-assisted project) is complete, replace the entire contents of
+              this card with real data. Update: title, description, tags,
+              repo link, and demo link.
+            -->
+            <article class="project-card project-card--placeholder" aria-label="Project placeholder: AI-assisted build — coming soon">
+              <div class="project-card__top">
+                <!-- FILL: project name e.g. "Web3 Thread Planner" -->
+                <h3 class="project-card__title">[Coming Soon] AI-Assisted Build</h3>
+              </div>
+              <!-- FILL: one-sentence description of the project -->
+              <p class="project-card__desc project-card__desc--muted">
+                This project is in progress. Check back soon.
+              </p>
+              <ul class="project-card__tags" role="list" aria-label="Tech stack — to be determined">
+                <!-- FILL: replace with real stack tags -->
+                <li class="tag tag--muted">TBD</li>
+              </ul>
+              <div class="project-card__links">
+                <!-- FILL: replace href="#" with GitHub repo link -->
+                <a href="#" class="project-link project-link--code" aria-label="Code — coming soon" tabindex="-1" aria-disabled="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  Code
+                </a>
+                <!-- FILL: replace href="#" with demo link -->
+                <a href="#" class="project-link project-link--live" aria-label="Demo — coming soon" tabindex="-1" aria-disabled="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  Live
+                </a>
+              </div>
+            </article>
+
+            <!-- ── Card 4: FundMe — Chainlink Price-Feed Crowdfunding ── -->
+            <article class="project-card" aria-label="Project: FundMe — Chainlink Price-Feed Crowdfunding">
+              <div class="project-card__top">
+                <h3 class="project-card__title">FundMe — Chainlink Price-Feed Crowdfunding</h3>
+              </div>
+              <p class="project-card__desc">
+                Decentralised crowdfunding dApp using
+                Chainlink price feeds for USD-denominated funding targets.
+              </p>
+              <ul class="project-card__tags" role="list" aria-label="Tech stack">
+                <li class="tag">Solidity</li>
+                <li class="tag">Foundry</li>
+                <li class="tag">Chainlink</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/justtammy2/foundry-fund-me-f23" class="project-link project-link--code" target="_blank" rel="noopener noreferrer" aria-label="View code — FundMe on GitHub (opens in new tab)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  Code
+                </a>
+              </div>
+            </article>
+
+            <!-- ── Card 6: BardToken (ERC-20) ── -->
+            <article class="project-card" aria-label="Project: BardToken ERC-20">
+              <div class="project-card__top">
+                <h3 class="project-card__title">BardToken (ERC-20)</h3>
+              </div>
+              <p class="project-card__desc">
+                Custom ERC-20 token implementation with
+                OpenZeppelin standards.
+              </p>
+              <ul class="project-card__tags" role="list" aria-label="Tech stack">
+                <li class="tag">Solidity</li>
+                <li class="tag">Foundry</li>
+                <li class="tag">OpenZeppelin</li>
+              </ul>
+              <div class="project-card__links">
+                <a href="https://github.com/justtammy2/foundry-erc20-f23" class="project-link project-link--code" target="_blank" rel="noopener noreferrer" aria-label="View code — BardToken on GitHub (opens in new tab)">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  Code
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 6 — LEADERSHIP & COMMUNITY
+         Two cards side by side on desktop.
+    ═══════════════════════════════════════════ -->
+    <section id="leadership" class="leadership" aria-label="Leadership and community">
+      <div class="section-inner">
+
+        <p class="section-label" aria-hidden="true">/ leadership</p>
+        <h2 class="section-title">Leadership &amp; Community</h2>
+
+        <div class="leadership__grid">
+
+          <!-- Card 1: Hardware Director -->
+          <article class="leadership-card" aria-label="Hardware Director, NACOS Bowen University Chapter">
+            <!-- Terminal badge icon -->
+            <div class="leadership-card__icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <polyline points="4 17 10 11 4 5"/>
+                <line x1="12" y1="19" x2="20" y2="19"/>
+              </svg>
+            </div>
+            <h3 class="leadership-card__title">Hardware Director</h3>
+            <p class="leadership-card__org">NACOS, Bowen University Chapter</p>
+            <p class="leadership-card__period">2025/2026 Academic Session</p>
+          </article>
+
+          <!-- Card 2: Technical Content Creator -->
+          <article class="leadership-card" aria-label="Technical Content Creator, @TammyBuilds on X">
+            <!-- X / Twitter icon -->
+            <div class="leadership-card__icon" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <h3 class="leadership-card__title">Technical Content Creator</h3>
+            <p class="leadership-card__org">
+              <a
+                href="https://x.com/TammyBuilds"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="@TammyBuilds on X — opens in new tab"
+              >@TammyBuilds</a>
+              &middot; X (Twitter)
+            </p>
+            <p class="leadership-card__desc">
+              Daily breakdowns of Solidity, EVM internals,
+              and smart-contract security &mdash; written for junior developers
+              and auditors.
+            </p>
+            <!--
+              FILL: uncomment and update when follower count is notable:
+              <span class="stat-chip">[FILL: N followers]</span>
+            -->
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         SECTION 7 — CONTACT
+         Centred card, max-width 600px. No form.
+    ═══════════════════════════════════════════ -->
+    <section id="contact" class="contact" aria-label="Contact information">
+      <div class="section-inner">
+
+        <p class="section-label" aria-hidden="true">/ contact</p>
+
+        <div class="contact__card">
+
+          <h2 class="contact__heading">Let's Work Together</h2>
+          <p class="contact__subheading">
+            Open to frontend, full-stack, and security-adjacent
+            engineering roles.
+          </p>
+
+          <div class="contact__links" role="list">
+
+            <!-- Email -->
+            <a
+              href="mailto:tamilorearemu440@gmail.com"
+              class="contact-btn"
+              role="listitem"
+              aria-label="Send email to tamilorearemu440@gmail.com"
+            >
+              <!-- Email / envelope icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              ✉ Email
+            </a>
+
+            <!-- GitHub -->
+            <a
+              href="https://github.com/justtammy2"
+              class="contact-btn"
+              role="listitem"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit GitHub profile at github.com/justtammy2 — opens in new tab"
+            >
+              <!-- GitHub octocat icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+              </svg>
+              ⌥ GitHub
+            </a>
+
+            <!-- X / Twitter -->
+            <a
+              href="https://x.com/TammyBuilds"
+              class="contact-btn"
+              role="listitem"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit @TammyBuilds on X — opens in new tab"
+            >
+              <!-- X icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.631 5.905-5.631zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              𝕏 Twitter
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <div class="footer__inner">
+      <p class="footer__credit">Built by Aremu Oluwatamilore &middot; 2026</p>
+      <a href="#hero" class="footer__back-top" aria-label="Back to top of page">
+        <!-- Up chevron icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <polyline points="18 15 12 9 6 15"/>
+        </svg>
+        Back to top
+      </a>
+    </div>
+  </footer>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>

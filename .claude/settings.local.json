@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c ' *)",
+      "Bash(sed -n '160,165p' /Users/aremuoluwatamilore/portfolio/index.html)",
+      "Bash(sed -n '762,782p' /Users/aremuoluwatamilore/portfolio/index.html)"
+    ]
+  }
+}

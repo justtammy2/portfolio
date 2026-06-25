@@ -1,0 +1,1557 @@
+/* ═══════════════════════════════════════════
+   PORTFOLIO — styles.css
+   Step 2: Foundation + Navbar
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   1. CUSTOM PROPERTIES
+   Every colour and font defined here.
+   Changing the theme is a ~10-line edit.
+───────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg-primary:     #0d1117;
+  --bg-secondary:   #161b22;
+  --bg-tertiary:    #21262d;
+
+  /* Borders */
+  --border:         #30363d;
+
+  /* Accent palette */
+  --accent-green:   #00ff88;
+  --accent-red:     #ff6b6b;
+  --accent-blue:    #60a5fa;
+
+  /* Text hierarchy */
+  --text-primary:   #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted:     #484f58;
+
+  /* Typefaces */
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Inter', sans-serif;
+
+  /* Layout */
+  --navbar-height:  64px;
+  --section-pad-v:  6rem;
+  --container-max:  1200px;
+  --container-pad:  clamp(1rem, 5vw, 2rem);
+
+  /* Motion — single source of truth for timing */
+  --transition: 200ms ease;
+}
+
+
+/* ─────────────────────────────────────────
+   2. CSS RESET
+───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin:  0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color:            var(--text-secondary);
+  font-family:      var(--font-sans);
+  font-size:        1rem;
+  line-height:      1.7;
+  min-height:       100vh;
+  overflow-x:       hidden;
+}
+
+img,
+svg {
+  display:   block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color:           inherit;
+  text-decoration: none;
+}
+
+button {
+  background:  none;
+  border:      none;
+  cursor:      pointer;
+  font-family: inherit;
+  font-size:   inherit;
+  color:       inherit;
+}
+
+/* sections scroll to position below the fixed navbar */
+section {
+  scroll-margin-top: var(--navbar-height);
+}
+
+
+/* ─────────────────────────────────────────
+   3. ACCESSIBILITY UTILITIES
+───────────────────────────────────────── */
+
+/* Skip navigation — slides down when focused by keyboard, hidden otherwise.
+   Must be the first interactive element in <body>. */
+.skip-link {
+  position:        absolute;
+  top:             -100%;
+  left:            1rem;
+  z-index:         9999;
+  padding:         0.5rem 1.25rem;
+  background:      var(--accent-green);
+  color:           #000;
+  font-family:     var(--font-mono);
+  font-size:       0.875rem;
+  font-weight:     600;
+  border-radius:   0 0 6px 6px;
+  text-decoration: none;
+  transition:      top var(--transition);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Screen-reader-only text */
+.visually-hidden {
+  position:    absolute;
+  width:       1px;
+  height:      1px;
+  padding:     0;
+  margin:      -1px;
+  overflow:    hidden;
+  clip:        rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border:      0;
+}
+
+/* Visible focus ring for keyboard navigation on all interactive elements */
+:focus-visible {
+  outline:        2px solid var(--accent-green);
+  outline-offset: 3px;
+  border-radius:  2px;
+}
+
+
+/* ─────────────────────────────────────────
+   4. TYPOGRAPHY
+───────────────────────────────────────── */
+
+/* Heading defaults — all use Inter, all --text-primary */
+h1, h2, h3, h4, h5, h6 {
+  color:       var(--text-primary);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/*
+  h1 is used exactly once (hero name).
+  56px+ on desktop as spec'd; scales down gracefully.
+*/
+h1 {
+  font-size: clamp(2.5rem, 6vw, 3.75rem);  /* 40px → 60px */
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem); /* 28px → 36px */
+}
+
+h3 {
+  font-size: 1.125rem; /* 18px — consistent across cards/tiles */
+}
+
+p {
+  color:       var(--text-secondary);
+  font-family: var(--font-sans);
+  line-height: 1.75;
+}
+
+/* Inline links inside body text */
+a:not([class]) {
+  color:                  var(--accent-green);
+  text-decoration-color:  transparent;
+  text-underline-offset:  3px;
+  transition:             text-decoration-color var(--transition);
+}
+
+a:not([class]):hover {
+  text-decoration-color: var(--accent-green);
+}
+
+
+/* ─────────────────────────────────────────
+   5. BASE LAYOUT
+───────────────────────────────────────── */
+
+/* Centred content wrapper used in every section */
+.section-inner {
+  max-width: var(--container-max);
+  margin:    0 auto;
+  padding:   var(--section-pad-v) var(--container-pad);
+}
+
+/*
+  Section label — the "> label.ext" line above section headings.
+  Font: JetBrains Mono as spec'd for labels.
+*/
+.section-label {
+  font-family:    var(--font-mono);
+  font-size:      0.8125rem;   /* 13px */
+  color:          var(--accent-green);
+  letter-spacing: 0.04em;
+  margin-bottom:  0.5rem;
+  display:        block;
+}
+
+/* Section heading — the h2 immediately below a section-label */
+.section-title {
+  color:         var(--text-primary);
+  margin-bottom: 3rem;
+}
+
+
+/* ─────────────────────────────────────────
+   6. SHARED MICRO-COMPONENTS
+
+   Defined here because they appear in
+   multiple sections (About, Leadership).
+───────────────────────────────────────── */
+
+/*
+  Stat chips — terminal-badge style.
+  Used in About stats row and Leadership follower count.
+*/
+.stat-chip {
+  display:        inline-block;
+  font-family:    var(--font-mono);
+  font-size:      0.75rem;     /* 12px */
+  color:          var(--accent-green);
+  background:     var(--bg-tertiary);
+  border:         1px solid var(--accent-green);
+  border-radius:  4px;
+  padding:        0.3rem 0.75rem;
+  white-space:    nowrap;
+  line-height:    1.4;
+}
+
+
+/* ─────────────────────────────────────────
+   7. NAVBAR
+───────────────────────────────────────── */
+
+.navbar {
+  position:         fixed;
+  top:              0;
+  left:             0;
+  right:            0;
+  z-index:          1000;
+  background:       transparent;
+  border-bottom:    1px solid transparent;
+  transition:
+    background-color    var(--transition),
+    border-bottom-color var(--transition);
+}
+
+/* JS adds this class once the user scrolls 20px */
+.navbar--scrolled {
+  background:         var(--bg-primary);
+  border-bottom-color: var(--border);
+}
+
+/* Inner flex row: logo | links | hamburger */
+.navbar__inner {
+  max-width:       var(--container-max);
+  margin:          0 auto;
+  padding:         0 var(--container-pad);
+  height:          var(--navbar-height);
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+}
+
+/* ── Logo ── */
+.navbar__logo {
+  font-family:    var(--font-mono);
+  font-size:      1rem;
+  font-weight:    700;
+  color:          var(--text-primary);
+  letter-spacing: -0.01em;
+  transition:     color var(--transition);
+}
+
+.navbar__logo:hover,
+.navbar__logo:focus-visible {
+  color: var(--accent-green);
+}
+
+.navbar__logo-bracket {
+  color: var(--accent-green);
+}
+
+/* ── Desktop links ── */
+.navbar__links {
+  display:     none; /* hidden on mobile; shown via media query below */
+  align-items: center;
+  gap:         2.25rem;
+}
+
+.navbar__link {
+  font-family:    var(--font-mono);
+  font-size:      0.8125rem; /* 13px */
+  color:          var(--text-secondary);
+  letter-spacing: 0.02em;
+  transition:     color var(--transition);
+  position:       relative;
+  padding-bottom: 2px;
+}
+
+/* Underline slide-in on hover */
+.navbar__link::after {
+  content:    '';
+  position:   absolute;
+  bottom:     -2px;
+  left:       0;
+  width:      0;
+  height:     1px;
+  background: var(--accent-green);
+  transition: width var(--transition);
+}
+
+.navbar__link:hover,
+.navbar__link:focus-visible {
+  color: var(--accent-green);
+}
+
+.navbar__link:hover::after,
+.navbar__link:focus-visible::after {
+  width: 100%;
+}
+
+/* ── Hamburger button ── */
+.navbar__hamburger {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  color:           var(--text-secondary);
+  padding:         0.25rem;
+  transition:      color var(--transition);
+  line-height:     0;
+}
+
+.navbar__hamburger:hover,
+.navbar__hamburger:focus-visible {
+  color: var(--accent-green);
+}
+
+/* Icon visibility toggling — JS adds .navbar--open to .navbar */
+.navbar__hamburger .icon-close {
+  display: none;
+}
+
+.navbar--open .navbar__hamburger .icon-hamburger {
+  display: none;
+}
+
+.navbar--open .navbar__hamburger .icon-close {
+  display: block;
+}
+
+/* ── Mobile menu ── */
+.navbar__mobile {
+  max-height:            0;
+  overflow:              hidden;
+  background:            var(--bg-primary);
+  border-bottom:         1px solid transparent;
+  transition:
+    max-height           var(--transition),
+    border-bottom-color  var(--transition);
+}
+
+.navbar--open .navbar__mobile {
+  max-height:          340px; /* tall enough for 5 links with padding */
+  border-bottom-color: var(--border);
+}
+
+.navbar__mobile ul {
+  padding: 0.5rem var(--container-pad) 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar__mobile-link {
+  display:        block;
+  font-family:    var(--font-mono);
+  font-size:      0.9375rem; /* 15px */
+  color:          var(--text-secondary);
+  padding:        0.875rem 0;
+  border-bottom:  1px solid var(--border);
+  transition:
+    color         var(--transition),
+    padding-left  var(--transition);
+}
+
+.navbar__mobile ul li:last-child .navbar__mobile-link {
+  border-bottom: none;
+}
+
+.navbar__mobile-link:hover,
+.navbar__mobile-link:focus-visible {
+  color:        var(--accent-green);
+  padding-left: 0.5rem;
+}
+
+
+/* ─────────────────────────────────────────
+   8. RESPONSIVE — DESKTOP NAV
+   At 768px+: show desktop links, hide hamburger.
+───────────────────────────────────────── */
+@media (min-width: 768px) {
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__hamburger {
+    display: none;
+  }
+
+  /* Belt-and-suspenders: never show mobile menu on desktop
+     even if JS leaves the open class behind */
+  .navbar__mobile {
+    display: none !important;
+  }
+}
+
+
+/* ═══════════════════════════════════════════
+   Step 3 — Batch 1: Hero + About
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL UTILITY
+   CSS side of IntersectionObserver (Step 5).
+   JS adds .is-visible to trigger each fade-in.
+───────────────────────────────────────── */
+.reveal {
+  opacity:    0;
+  transform:  translateY(24px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.reveal.is-visible {
+  opacity:   1;
+  transform: translateY(0);
+}
+
+
+/* ─────────────────────────────────────────
+   BUTTONS
+   Defined here (first used in hero CTAs).
+   Reused on project cards in Batch 2.
+───────────────────────────────────────── */
+.btn {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.5rem;
+  font-family:     var(--font-mono);
+  font-size:       0.875rem;     /* 14px */
+  font-weight:     500;
+  letter-spacing:  0.02em;
+  padding:         0.75rem 1.5rem;
+  border-radius:   6px;
+  border:          1px solid transparent;
+  cursor:          pointer;
+  white-space:     nowrap;
+  text-decoration: none;
+  line-height:     1;
+  transition:
+    background-color var(--transition),
+    color            var(--transition),
+    border-color     var(--transition),
+    box-shadow       var(--transition);
+}
+
+/* Solid green — primary CTA */
+.btn--primary {
+  background:  var(--accent-green);
+  color:       #000;
+  border-color: var(--accent-green);
+}
+
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  background:  transparent;
+  color:       var(--accent-green);
+}
+
+/* Outlined green — secondary CTA */
+.btn--outline {
+  background:  transparent;
+  color:       var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.btn--outline:hover,
+.btn--outline:focus-visible {
+  background: var(--accent-green);
+  color:      #000;
+}
+
+
+/* ─────────────────────────────────────────
+   SECTION 1 — HERO
+───────────────────────────────────────── */
+.hero {
+  min-height:       100vh;
+  display:          flex;
+  align-items:      center;
+  position:         relative;
+  padding-top:      var(--navbar-height); /* clear the fixed nav */
+  background-color: var(--bg-primary);
+  /* Dot grid — exact values from spec */
+  background-image: radial-gradient(circle, #30363d 1px, transparent 1px);
+  background-size:  24px 24px;
+}
+
+/* Inner content block — left-aligned, not centred */
+.hero__content {
+  width:      100%;
+  max-width:  var(--container-max);
+  margin:     0 auto;
+  padding:    3rem var(--container-pad) 6rem;
+}
+
+/* "> Hello, world. I'm" */
+.hero__greeting {
+  font-family:    var(--font-mono);
+  font-size:      0.9375rem;   /* 15px */
+  color:          var(--accent-green);
+  letter-spacing: 0.02em;
+  margin-bottom:  1rem;
+}
+
+/* "Oluwatamilore Aremu" — h1, 56px+ on desktop */
+.hero__name {
+  font-size:      clamp(2.75rem, 7vw, 4rem); /* 44px → 64px */
+  letter-spacing: -0.025em;
+  line-height:    1.05;
+  margin-bottom:  1.25rem;
+}
+
+/* Subheading wrapper — reserves height so typing doesn't cause layout shift */
+.hero__subheading {
+  margin-bottom: 1.5rem;
+  min-height:    1.6em;
+}
+
+/* Span that JS types into */
+.hero__typing {
+  font-family: var(--font-sans);
+  font-size:   clamp(1rem, 2.25vw, 1.25rem); /* 16px → 20px */
+  color:       var(--text-secondary);
+  font-weight: 400;
+}
+
+/* Blinking cursor injected by JS during typing — removed when done */
+.typing-cursor {
+  display:    inline-block;
+  width:      2px;
+  height:     1em;
+  background: var(--accent-green);
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation:  cursor-blink 700ms steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* "I build secure, well-tested systems…" */
+.hero__description {
+  max-width:     560px;
+  font-size:     1.0625rem; /* 17px */
+  color:         var(--text-secondary);
+  line-height:   1.8;
+  margin-bottom: 2.5rem;
+}
+
+/* CTA row */
+.hero__ctas {
+  display:     flex;
+  gap:         1rem;
+  flex-wrap:   wrap;
+  align-items: center;
+}
+
+/* Scroll-down chevron at bottom-centre of hero */
+.hero__scroll-indicator {
+  position:   absolute;
+  bottom:     2rem;
+  left:       50%;
+  transform:  translateX(-50%);
+  color:      var(--text-muted);
+  line-height: 0;
+  transition: opacity 400ms ease;
+  /* Bounces 3 times then stops — no indefinite loop */
+  animation:  chevron-bounce 1.8s ease-in-out 3;
+}
+
+/* JS adds this class once user scrolls past the hero */
+.hero__scroll-indicator--hidden {
+  opacity:        0;
+  pointer-events: none;
+}
+
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0);  }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+
+/* ─────────────────────────────────────────
+   SECTION 2 — ABOUT
+───────────────────────────────────────── */
+
+/* Default (mobile-first): single column, photo on top */
+.about__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   3rem;
+  align-items:           center;
+}
+
+/* Photo column — centres the circular photo */
+.about__photo-col {
+  display:         flex;
+  justify-content: center;
+}
+
+/* Circular placeholder — swap to <img class="about-photo"> when ready */
+.about-photo {
+  width:         260px;
+  height:        260px;
+  border-radius: 50%;
+  background:    var(--bg-secondary);
+  border:        2px solid var(--accent-green);
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  flex-shrink:   0;
+  /* Ensures <img> variant fills the circle correctly */
+  object-fit:    cover;
+}
+
+.about-photo__initials {
+  font-family:    var(--font-mono);
+  font-size:      2.5rem;
+  font-weight:    700;
+  color:          var(--accent-green);
+  letter-spacing: 0.05em;
+  user-select:    none;
+}
+
+/* Text column */
+.about__text-col {
+  display:        flex;
+  flex-direction: column;
+  gap:            1.25rem;
+}
+
+.about__text-col p {
+  font-size:   1rem;
+  line-height: 1.85;
+  color:       var(--text-secondary);
+}
+
+/* Stat chips row — inherits .stat-chip from foundation */
+.about__stats {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       0.5rem;
+  margin-top: 0.75rem;
+  padding:   0;
+}
+
+/* Desktop: 40/60 split, side by side */
+@media (min-width: 768px) {
+  .about__grid {
+    grid-template-columns: 2fr 3fr;
+    gap:                   5rem;
+  }
+}
+
+
+/* ═══════════════════════════════════════════
+   Step 3 — Batch 2: Skills + Experience
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   SECTION 3 — SKILLS
+───────────────────────────────────────── */
+
+/* 2×2 grid on desktop, single column on mobile */
+.skills__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   1.25rem;
+  margin-bottom:         2.5rem;
+}
+
+@media (min-width: 768px) {
+  .skills__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Individual skill tile */
+.skill-tile {
+  background:    var(--bg-secondary);
+  border-left:   4px solid var(--accent-green);
+  border-radius: 0 6px 6px 0;
+  padding:       1.5rem; /* 24px as spec'd */
+  transition:
+    transform   var(--transition),
+    box-shadow  var(--transition);
+}
+
+.skill-tile:hover {
+  transform:  translateX(3px);
+  box-shadow: -3px 0 0 0 var(--accent-green);
+}
+
+/* Tile label — monospace, accent-green, uppercase */
+.skill-tile__label {
+  font-family:    var(--font-mono);
+  font-size:      0.6875rem; /* 11px */
+  font-weight:    700;
+  color:          var(--accent-green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom:  0.875rem;
+}
+
+/* Tile content — sans-serif, text-secondary */
+.skill-tile__body {
+  font-family: var(--font-sans);
+  font-size:   0.9375rem; /* 15px */
+  color:       var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* "(X in progress)" note — muted, italic */
+.skill-tile__note {
+  display:    block;
+  color:      var(--text-muted);
+  font-size:  0.875rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+/* AI-Assisted chip — outlined style */
+.skills__ai-chip-row {
+  margin: 2rem 0 1.5rem;
+}
+
+.ai-chip {
+  display:       inline-block;
+  font-family:   var(--font-sans);
+  font-size:     0.9375rem;
+  color:         var(--text-secondary);
+  background:    transparent;
+  border:        1px solid var(--accent-green);
+  border-radius: 6px;
+  padding:       0.875rem 1.25rem;
+  line-height:   1.7;
+  max-width:     640px;
+}
+
+/* Tools row — small, muted */
+.skills__tools {
+  display:     flex;
+  align-items: center;
+  gap:         0.5rem 1rem;
+  flex-wrap:   wrap;
+  font-size:   0.875rem;
+  color:       var(--text-muted);
+  font-family: var(--font-sans);
+}
+
+.tools-label {
+  font-family:    var(--font-mono);
+  font-size:      0.75rem;
+  color:          var(--text-muted);
+  letter-spacing: 0.04em;
+  flex-shrink:    0;
+}
+
+
+/* ─────────────────────────────────────────
+   SECTION 4 — EXPERIENCE
+───────────────────────────────────────── */
+
+/*
+  Timeline layout:
+  - .timeline has left padding to make room for the line + dot
+  - ::before draws the continuous vertical line
+  - .timeline__dot is absolutely positioned over the line
+  - .timeline__body holds all the text, flows naturally to the right
+*/
+.timeline {
+  position:     relative;
+  padding-left: 2rem; /* 32px */
+  margin-top:   0.5rem;
+}
+
+/* Continuous vertical line running through all entries */
+.timeline::before {
+  content:    '';
+  position:   absolute;
+  left:       6px;  /* aligns under centre of the 14px dot */
+  top:        0;
+  bottom:     0;
+  width:      2px;
+  background: var(--border);
+}
+
+/* Each entry: positions dot relative to entry top */
+.timeline__entry {
+  position:       relative;
+  padding-bottom: 3.25rem;
+}
+
+.timeline__entry:last-child {
+  padding-bottom: 0;
+}
+
+/*
+  Green dot on the line.
+  left: -2rem cancels out the timeline's padding-left,
+  placing the dot at the left edge of .timeline.
+  The 14px dot (with 3px border) sits centred on the 2px line.
+*/
+.timeline__dot {
+  position:      absolute;
+  left:          -2rem;   /* -(padding-left) = left edge of .timeline */
+  top:           5px;
+  width:         14px;
+  height:        14px;
+  border-radius: 50%;
+  background:    var(--accent-green);
+  border:        3px solid var(--bg-primary); /* "punches out" a ring */
+  z-index:       1; /* above the ::before line */
+}
+
+/* Header row: company name (left) + dates (right) */
+.timeline__header {
+  display:         flex;
+  align-items:     baseline;
+  justify-content: space-between;
+  flex-wrap:       wrap;
+  gap:             0.25rem 1.5rem;
+  margin-bottom:   0.375rem;
+}
+
+/* Company name */
+.timeline__company {
+  font-size:   1.0625rem; /* 17px */
+  font-weight: 700;
+  color:       var(--text-primary);
+  line-height: 1.3;
+}
+
+/* Date range — monospace, muted */
+.timeline__dates {
+  font-family:    var(--font-mono);
+  font-size:      0.75rem; /* 12px */
+  color:          var(--text-muted);
+  white-space:    nowrap;
+  letter-spacing: 0.02em;
+}
+
+/* "Role · Location · Duration" line */
+.timeline__role {
+  font-size:     0.875rem; /* 14px */
+  color:         var(--text-secondary);
+  margin-bottom: 0.875rem;
+  line-height:   1.55;
+}
+
+/* Bullet list */
+.timeline__bullets {
+  display:        flex;
+  flex-direction: column;
+  gap:            0.625rem;
+  padding-left:   1rem;
+}
+
+.timeline__bullets li {
+  position:    relative;
+  font-size:   0.9375rem; /* 15px */
+  color:       var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Green › bullet marker */
+.timeline__bullets li::before {
+  content:     '›';
+  position:    absolute;
+  left:        -1rem;
+  top:         0;
+  color:       var(--accent-green);
+  font-size:   1.125rem;
+  line-height: 1.7;
+  font-weight: 700;
+}
+
+/* Stack dates below company name on very small screens */
+@media (max-width: 480px) {
+  .timeline__header {
+    flex-direction: column;
+    gap:            0.2rem;
+  }
+
+  .timeline__dates {
+    order: -1; /* dates above company name on mobile */
+  }
+}
+
+
+/* ═══════════════════════════════════════════
+   Step 3 — Batch 3: Projects & Security + Leadership
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   SECTION 5 — PROJECTS & SECURITY
+
+   Part A (Security Mindset) is inside
+   .security-mindset and comes first.
+   Part B (Project Cards) is inside
+   .projects-grid-section and follows.
+───────────────────────────────────────── */
+
+/* ── Part A: Security Mindset ── */
+
+.security-mindset {
+  margin-bottom: 5rem;
+}
+
+/* The h2 here is large and prominent — override the base h2 size slightly */
+.security-mindset .section-title {
+  font-size:     clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1.25rem;
+}
+
+.security-mindset__body {
+  max-width:     640px;
+  font-size:     1.0625rem; /* 17px */
+  color:         var(--text-secondary);
+  line-height:   1.85;
+  margin-bottom: 2.5rem;
+}
+
+/* Three proof tiles: 1 col mobile, 3 col desktop */
+.proof-tiles {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   1.25rem;
+}
+
+@media (min-width: 768px) {
+  .proof-tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Base tile */
+.proof-tile {
+  background:    var(--bg-secondary);
+  border:        1px solid var(--border);
+  border-left:   4px solid;   /* colour set by modifier below */
+  border-radius: 0 6px 6px 0;
+  padding:       1.25rem;     /* 20px as spec'd */
+  display:       flex;
+  flex-direction: column;
+  gap:           0.75rem;
+}
+
+/* Per-tile accent colours */
+.proof-tile--green { border-left-color: var(--accent-green); }
+.proof-tile--blue  { border-left-color: var(--accent-blue);  }
+.proof-tile--red   { border-left-color: var(--accent-red);   }
+
+/* Platform name */
+.proof-tile__label {
+  font-family:    var(--font-mono);
+  font-size:      0.75rem; /* 12px */
+  font-weight:    700;
+  color:          var(--text-primary);
+  letter-spacing: 0.03em;
+  line-height:    1.4;
+}
+
+/* Description */
+.proof-tile__text {
+  font-size:   0.9375rem; /* 15px */
+  color:       var(--text-secondary);
+  line-height: 1.65;
+  flex:        1;
+}
+
+/* Link at the bottom — colour inherits from modifier */
+.proof-tile__link {
+  display:        inline-flex;
+  align-items:    center;
+  gap:            0.375rem;
+  font-family:    var(--font-mono);
+  font-size:      0.75rem;
+  font-weight:    500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  align-self:     flex-start;
+  transition:     gap var(--transition), opacity var(--transition);
+}
+
+.proof-tile--green .proof-tile__link { color: var(--accent-green); }
+.proof-tile--blue  .proof-tile__link { color: var(--accent-blue);  }
+.proof-tile--red   .proof-tile__link { color: var(--accent-red);   }
+
+.proof-tile__link:hover,
+.proof-tile__link:focus-visible {
+  gap:     0.625rem; /* icon slides right on hover */
+  opacity: 0.85;
+}
+
+
+/* ── Part B: Project Cards ── */
+
+.projects-grid-section {
+  /* Clear visual break after the security mindset block */
+  border-top:  1px solid var(--border);
+  padding-top: 4rem;
+}
+
+.projects-grid-section .section-label {
+  margin-bottom: 1.5rem;
+}
+
+/* 1 col mobile → 2 col desktop */
+.projects__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   1.25rem;
+}
+
+@media (min-width: 768px) {
+  .projects__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Individual card */
+.project-card {
+  background:     var(--bg-secondary);
+  border:         1px solid var(--border);
+  border-radius:  8px;
+  padding:        1.5rem;
+  display:        flex;
+  flex-direction: column;
+  gap:            0.875rem;
+  transition:
+    border-color var(--transition),
+    box-shadow   var(--transition),
+    transform    var(--transition);
+}
+
+/* Lift + green border on hover */
+.project-card:hover {
+  border-color: var(--accent-green);
+  box-shadow:   0 8px 32px rgba(0, 255, 136, 0.07);
+  transform:    translateY(-3px);
+}
+
+/* Placeholder card — muted, dashed border, no hover lift */
+.project-card--placeholder {
+  opacity:      0.55;
+  border-style: dashed;
+}
+
+.project-card--placeholder:hover {
+  border-color: var(--border);
+  box-shadow:   none;
+  transform:    none;
+}
+
+/* Header row: title (left) + optional badge (right) */
+.project-card__top {
+  display:         flex;
+  align-items:     flex-start;
+  justify-content: space-between;
+  gap:             0.75rem;
+  flex-wrap:       wrap;
+}
+
+.project-card__title {
+  font-size:   1rem;
+  font-weight: 700;
+  color:       var(--text-primary);
+  line-height: 1.3;
+}
+
+/* "Security-first design" badge */
+.project-card__badge {
+  font-family:    var(--font-mono);
+  font-size:      0.625rem; /* 10px */
+  font-weight:    600;
+  color:          var(--accent-green);
+  border:         1px solid var(--accent-green);
+  border-radius:  4px;
+  padding:        0.2rem 0.5rem;
+  white-space:    nowrap;
+  flex-shrink:    0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height:    1.5;
+}
+
+/* One-sentence description */
+.project-card__desc {
+  font-size:   0.9375rem; /* 15px */
+  color:       var(--text-secondary);
+  line-height: 1.65;
+}
+
+.project-card__desc--muted {
+  color:      var(--text-muted);
+  font-style: italic;
+}
+
+/* Stack tags — outlined monospace chips */
+.project-card__tags {
+  display:   flex;
+  flex-wrap: wrap;
+  gap:       0.375rem;
+}
+
+.tag {
+  font-family:    var(--font-mono);
+  font-size:      0.625rem; /* 10px */
+  font-weight:    500;
+  color:          var(--accent-green);
+  border:         1px solid var(--accent-green);
+  border-radius:  4px;
+  padding:        0.2rem 0.5rem;
+  letter-spacing: 0.04em;
+  white-space:    nowrap;
+}
+
+.tag--muted {
+  color:        var(--text-muted);
+  border-color: var(--border);
+}
+
+/* [Code] and [Live] button row — always at card bottom */
+.project-card__links {
+  display:    flex;
+  gap:        0.625rem;
+  margin-top: auto; /* pushes to bottom regardless of card height */
+  padding-top: 0.25rem;
+}
+
+.project-link {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.375rem;
+  font-family:     var(--font-mono);
+  font-size:       0.75rem; /* 12px */
+  font-weight:     500;
+  padding:         0.375rem 0.75rem;
+  border-radius:   4px;
+  border:          1px solid var(--border);
+  color:           var(--text-secondary);
+  text-decoration: none;
+  line-height:     1;
+  transition:
+    border-color var(--transition),
+    color        var(--transition),
+    background   var(--transition);
+}
+
+.project-link:hover,
+.project-link:focus-visible {
+  border-color: var(--accent-green);
+  color:        var(--accent-green);
+}
+
+/* Placeholder card links — not interactive */
+.project-link[aria-disabled="true"] {
+  opacity:        0.35;
+  cursor:         not-allowed;
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────
+   SECTION 6 — LEADERSHIP & COMMUNITY
+───────────────────────────────────────── */
+
+/* 1 col mobile → 2 col desktop */
+.leadership__grid {
+  display:               grid;
+  grid-template-columns: 1fr;
+  gap:                   1.5rem;
+}
+
+@media (min-width: 768px) {
+  .leadership__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Card — matches skill-tile aesthetic: left accent border */
+.leadership-card {
+  background:     var(--bg-secondary);
+  border-left:    4px solid var(--accent-green);
+  border-radius:  0 8px 8px 0;
+  padding:        1.75rem 1.5rem;
+  display:        flex;
+  flex-direction: column;
+  gap:            0.375rem;
+  transition:     transform var(--transition);
+}
+
+.leadership-card:hover {
+  transform: translateX(3px);
+}
+
+/* Icon at top — terminal / X icon */
+.leadership-card__icon {
+  color:         var(--accent-green);
+  margin-bottom: 0.625rem;
+  line-height:   0;
+}
+
+.leadership-card__title {
+  font-size:   1.0625rem; /* 17px */
+  font-weight: 700;
+  color:       var(--text-primary);
+  line-height: 1.3;
+}
+
+/* Organisation name — monospace, accent-green */
+.leadership-card__org {
+  font-family:    var(--font-mono);
+  font-size:      0.8125rem; /* 13px */
+  color:          var(--accent-green);
+  letter-spacing: 0.02em;
+  line-height:    1.5;
+}
+
+/* Inline link within org name */
+.leadership-card__org a {
+  color:           inherit;
+  text-decoration: none;
+  transition:      opacity var(--transition);
+}
+
+.leadership-card__org a:hover,
+.leadership-card__org a:focus-visible {
+  opacity:         0.75;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* "2025/2026 Academic Session" */
+.leadership-card__period {
+  font-family:    var(--font-mono);
+  font-size:      0.75rem; /* 12px */
+  color:          var(--text-muted);
+  letter-spacing: 0.02em;
+  margin-top:     0.125rem;
+}
+
+/* Description paragraph */
+.leadership-card__desc {
+  font-size:   0.9375rem; /* 15px */
+  color:       var(--text-secondary);
+  line-height: 1.65;
+  margin-top:  0.5rem;
+}
+
+
+/* ═══════════════════════════════════════════
+   Step 3 — Batch 4: Contact + Footer
+═══════════════════════════════════════════ */
+
+
+/* ─────────────────────────────────────────
+   SECTION 7 — CONTACT
+───────────────────────────────────────── */
+
+/* Centre the section label above the card */
+.contact .section-label {
+  text-align:    center;
+  margin-bottom: 2rem;
+}
+
+/* The centred card — max-width 600px as spec'd */
+.contact__card {
+  max-width:     600px;
+  margin:        0 auto;
+  background:    var(--bg-secondary);
+  border:        1px solid var(--border);
+  border-radius: 12px;
+  padding:       clamp(1.75rem, 5vw, 3rem); /* scales to 48px on desktop */
+  text-align:    center;
+}
+
+/* "Let's Work Together" */
+.contact__heading {
+  color:         var(--text-primary);
+  font-size:     clamp(1.75rem, 4vw, 2.25rem);
+  font-weight:   700;
+  line-height:   1.2;
+  margin-bottom: 0.875rem;
+}
+
+/* "Open to frontend, full-stack…" */
+.contact__subheading {
+  color:       var(--text-secondary);
+  font-size:   1rem;
+  line-height: 1.65;
+}
+
+/* Three-button row */
+.contact__links {
+  display:         flex;
+  gap:             1rem;
+  justify-content: center;
+  flex-wrap:       wrap;
+  margin-top:      2rem;
+}
+
+/* Individual contact button — outlined, fills on hover */
+.contact-btn {
+  display:         inline-flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             0.5rem;
+  font-family:     var(--font-mono);
+  font-size:       0.875rem; /* 14px */
+  font-weight:     500;
+  letter-spacing:  0.02em;
+  padding:         0.75rem 1.5rem;
+  border-radius:   6px;
+  border:          1px solid var(--accent-green);
+  color:           var(--accent-green);
+  background:      transparent;
+  text-decoration: none;
+  white-space:     nowrap;
+  transition:
+    background var(--transition),
+    color      var(--transition),
+    box-shadow var(--transition);
+}
+
+.contact-btn:hover,
+.contact-btn:focus-visible {
+  background: var(--accent-green);
+  color:      #000;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.18);
+}
+
+/* Stack buttons vertically on narrow screens */
+@media (max-width: 480px) {
+  .contact__links {
+    flex-direction: column;
+    align-items:    stretch;
+  }
+}
+
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: var(--bg-primary);
+}
+
+.footer__inner {
+  max-width:       var(--container-max);
+  margin:          0 auto;
+  padding:         1.5rem var(--container-pad);
+  display:         flex;
+  align-items:     center;
+  justify-content: space-between;
+  flex-wrap:       wrap;
+  gap:             0.75rem;
+}
+
+/* "Built by Oluwatamilore Aremu · 2026" */
+.footer__credit {
+  font-family:    var(--font-mono);
+  font-size:      0.8125rem; /* 13px */
+  color:          var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* [↑ Back to top] */
+.footer__back-top {
+  display:         inline-flex;
+  align-items:     center;
+  gap:             0.375rem;
+  font-family:     var(--font-mono);
+  font-size:       0.8125rem;
+  color:           var(--text-muted);
+  text-decoration: none;
+  letter-spacing:  0.02em;
+  transition:
+    color var(--transition),
+    gap   var(--transition);
+}
+
+.footer__back-top:hover,
+.footer__back-top:focus-visible {
+  color: var(--accent-green);
+  gap:   0.625rem; /* icon nudges up on hover */
+}
+
+/* Centre-stack on very small screens */
+@media (max-width: 480px) {
+  .footer__inner {
+    flex-direction: column;
+    align-items:    center;
+    text-align:     center;
+    gap:            0.5rem;
+  }
+}
+
+
+/* ─────────────────────────────────────────
+   SCROLL PROGRESS BAR
+───────────────────────────────────────── */
+#scroll-progress {
+  position:       fixed;
+  top:            0;
+  left:           0;
+  width:          0%;
+  height:         2px;
+  background:     var(--accent-green);
+  z-index:        1001; /* one above the navbar */
+  pointer-events: none;
+}
+
+
+/* ─────────────────────────────────────────
+   GLITCH EFFECT — .navbar__logo.glitch
+   Pseudoelements are invisible by default.
+   JS adds .glitch--active to trigger each
+   burst; the burst lasts 0.4 s then stops.
+───────────────────────────────────────── */
+.glitch {
+  position: relative;
+  display:  inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content:        'TammyBuilds';
+  position:       absolute;
+  top:            0;
+  left:           0;
+  width:          100%;
+  height:         100%;
+  opacity:        0;
+  font:           inherit;
+  font-weight:    inherit;
+  letter-spacing: inherit;
+  pointer-events: none;
+  white-space:    nowrap;
+}
+
+/* Green slice — animates only when .glitch--active is present */
+.glitch--active::before {
+  color:     var(--accent-green);
+  opacity:   1;
+  animation: glitch-slice-a 0.4s steps(4) forwards;
+}
+
+/* Red slice — offset timing for the split illusion */
+.glitch--active::after {
+  color:     var(--accent-red);
+  opacity:   1;
+  animation: glitch-slice-b 0.4s steps(3) forwards;
+}
+
+@keyframes glitch-slice-a {
+  0%   { clip-path: inset(0%  0 88% 0); transform: translate(-3px, 0); }
+  25%  { clip-path: inset(45% 0 40% 0); transform: translate( 3px, 0); }
+  50%  { clip-path: inset(78% 0  5% 0); transform: translate(-2px, 0); }
+  75%  { clip-path: inset(20% 0 65% 0); transform: translate( 2px, 0); }
+  100% { clip-path: inset(0%  0 100% 0); transform: translate(0, 0); opacity: 0; }
+}
+
+@keyframes glitch-slice-b {
+  0%   { clip-path: inset(72% 0  5% 0); transform: translate( 3px, 0); }
+  33%  { clip-path: inset(15% 0 70% 0); transform: translate(-3px, 0); }
+  66%  { clip-path: inset(55% 0 28% 0); transform: translate( 2px, 0); }
+  100% { clip-path: inset(0%  0 100% 0); transform: translate(0, 0); opacity: 0; }
+}
+
+
+/* ─────────────────────────────────────────
+   PARTICLES CANVAS
+───────────────────────────────────────── */
+#particles-canvas {
+  position:       fixed;
+  top:            0;
+  left:           0;
+  width:          100%;
+  height:         100%;
+  z-index:        -1;
+  pointer-events: none;
+  display:        block;
+}
+
+
+/* ─────────────────────────────────────────
+   9. REDUCED MOTION
+   Must be last so it wins the cascade.
+   Disables all animations and transitions
+   when the OS-level setting is on.
+───────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration:        0.01ms !important;
+    animation-iteration-count: 1      !important;
+    transition-duration:       0.01ms !important;
+    transition-delay:          0ms    !important;
+  }
+}
